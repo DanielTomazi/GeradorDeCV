@@ -1,0 +1,147 @@
+<header class="topbar no-print">
+  <a routerLink="/" class="brand-link" aria-label="Voltar para a página inicial">
+    <app-brand class="collapsible" />
+  </a>
+
+  <span class="save-status" [title]="'Salvo automaticamente no seu navegador'">
+    <app-icon name="circle-check" [size]="14" />
+    @if (store.lastSavedAt(); as savedAt) {
+      Salvo às {{ savedAt | date: 'HH:mm' }}
+    } @else {
+      Salvamento automático
+    }
+  </span>
+
+  <div class="actions">
+    <button type="button" class="btn btn-ghost btn-sm" (click)="loadSample()" title="Carregar currículo de exemplo">
+      <app-icon name="wand" [size]="16" /><span class="label">Exemplo</span>
+    </button>
+    <label class="btn btn-ghost btn-sm" title="Importar backup (.json)">
+      <app-icon name="file-up" [size]="16" /><span class="label">Importar</span>
+      <input type="file" accept="application/json,.json" hidden (change)="importJson($event)" />
+    </label>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="exportJson()" title="Exportar backup (.json)">
+      <app-icon name="save" [size]="16" /><span class="label">Backup</span>
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="askReset()" title="Limpar todos os dados">
+      <app-icon name="reset" [size]="16" /><span class="label">Limpar</span>
+    </button>
+    <span class="divider"></span>
+    <button
+      type="button"
+      class="icon-btn"
+      (click)="theme.toggle()"
+      [title]="theme.theme() === 'dark' ? 'Tema claro' : 'Tema escuro'"
+    >
+      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+    </button>
+    <button type="button" class="btn btn-primary" (click)="downloadPdf()">
+      <app-icon name="file-down" [size]="17" /><span class="label">Baixar PDF</span>
+    </button>
+  </div>
+</header>
+
+<div class="workspace" [attr.data-view]="mobileView()">
+  <!-- ================= Painel de edição ================= -->
+  <section class="editor no-print" aria-label="Editor do currículo">
+    <nav class="steps" aria-label="Etapas">
+      @for (s of steps; track s.id; let i = $index) {
+        <button
+          type="button"
+          class="step"
+          [class.active]="step() === s.id"
+          [attr.aria-current]="step() === s.id ? 'step' : null"
+          (click)="goTo(s.id)"
+        >
+          <app-icon [name]="s.icon" [size]="16" />
+          <span>{{ s.label }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="scroll" #scrollArea>
+      <!-- Progresso -->
+      <div class="score" [class.open]="checklistOpen()">
+        <button type="button" class="score-head" (click)="checklistOpen.set(!checklistOpen())" [attr.aria-expanded]="checklistOpen()">
+          <div class="ring" [style.--value]="store.completeness()">
+            <span>{{ store.completeness() }}</span>
+          </div>
+          <div class="score-text">
+            <strong>Força do currículo: {{ scoreLabel() }}</strong>
+            <small>
+              @if (pendingItems().length) {
+                {{ pendingItems().length }} {{ pendingItems().length === 1 ? 'sugestão' : 'sugestões' }} para melhorar
+              } @else {
+                Seu currículo está completo!
+              }
+            </small>
+          </div>
+          <app-icon class="chevron" name="chevron-down" [size]="18" />
+        </button>
+        @if (checklistOpen()) {
+          <ul class="checklist">
+            @for (item of store.checklist(); track item.label) {
+              <li [class.done]="item.done">
+                <app-icon [name]="item.done ? 'circle-check' : 'info'" [size]="15" />
+                <span>{{ item.label }}</span>
+                <em>+{{ item.weight }}</em>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="content">
+        @switch (step()) {
+          @case ('pessoal') { <app-personal-section /> }
+          @case ('experiencia') { <app-experience-section /> }
+          @case ('formacao') { <app-education-section /> }
+          @case ('habilidades') { <app-skills-section /> }
+          @case ('extras') { <app-extras-section /> }
+          @case ('design') { <app-design-section /> }
+        }
+      </div>
+
+      <footer class="step-nav">
+        <button type="button" class="btn btn-secondary" (click)="previous()" [disabled]="stepIndex() === 0">
+          <app-icon name="arrow-left" [size]="16" /> Anterior
+        </button>
+        <span class="step-count">{{ stepIndex() + 1 }} de {{ steps.length }}</span>
+        @if (stepIndex() < steps.length - 1) {
+          <button type="button" class="btn btn-primary" (click)="next()">
+            Próximo <app-icon name="arrow-right" [size]="16" />
+          </button>
+        } @else {
+          <button type="button" class="btn btn-primary" (click)="downloadPdf()">
+            <app-icon name="file-down" [size]="16" /> Baixar PDF
+          </button>
+        }
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= Visualização ================= -->
+  <section class="preview" aria-label="Visualização do currículo">
+    <app-preview-panel />
+  </section>
+</div>
+
+<!-- Alternância editar/visualizar no celular -->
+<div class="mobile-switch no-print" role="tablist">
+  <button type="button" role="tab" [class.active]="mobileView() === 'editar'" (click)="mobileView.set('editar')">
+    <app-icon name="pen" [size]="16" /> Editar
+  </button>
+  <button type="button" role="tab" [class.active]="mobileView() === 'visualizar'" (click)="mobileView.set('visualizar')">
+    <app-icon name="eye" [size]="16" /> Visualizar
+  </button>
+</div>
+
+<dialog #confirmDialog class="dialog no-print" (click)="$event.target === confirmDialog && closeDialog()">
+  <div class="dialog-icon"><app-icon name="trash" [size]="22" /></div>
+  <h3>Limpar todo o currículo?</h3>
+  <p>Todos os dados preenchidos serão apagados deste navegador. Se quiser, exporte um backup antes.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn-secondary" (click)="closeDialog()">Cancelar</button>
+    <button type="button" class="btn btn-danger" (click)="confirmReset()">Sim, limpar</button>
+  </div>
+</dialog>

@@ -1,0 +1,71 @@
+// Design tokens da interface (não afetam o currículo, que tem cores próprias).
+
+:root {
+  color-scheme: light;
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit Variable', var(--font-sans);
+
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --canvas: #eceef5;
+  --canvas-dot: #d5d9e4;
+
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #8a94a6;
+
+  --border: #e5e7ef;
+  --border-strong: #d4d8e2;
+
+  --primary: #6366f1;
+  --primary-strong: #4f46e5;
+  --primary-soft: #eef0ff;
+  --primary-ring: rgb(99 102 241 / 0.18);
+
+  --success: #16a34a;
+  --success-soft: #e9f9ef;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --danger-soft: #ffe9ee;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 12px 32px -8px rgb(15 23 42 / 0.18), 0 4px 10px -4px rgb(15 23 42 / 0.08);
+  --shadow-page: 0 20px 50px -12px rgb(15 23 42 / 0.28), 0 4px 12px rgb(15 23 42 / 0.06);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b0f1a;
+  --surface: #121826;
+  --surface-2: #171e2e;
+  --canvas: #0e1320;
+  --canvas-dot: #1e2638;
+
+  --text: #e8ecf4;
+  --text-muted: #a5afc2;
+  --text-subtle: #6f7a90;
+
+  --border: #222b3d;
+  --border-strong: #2e3950;
+
+  --primary: #818cf8;
+  --primary-strong: #a5b4fc;
+  --primary-soft: rgb(129 140 248 / 0.12);
+  --primary-ring: rgb(129 140 248 / 0.22);
+
+  --success: #4ade80;
+  --success-soft: rgb(74 222 128 / 0.1);
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --danger-soft: rgb(251 113 133 / 0.12);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  --shadow-page: 0 24px 60px -12px rgb(0 0 0 / 0.7);
+}

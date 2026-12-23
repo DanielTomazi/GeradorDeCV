@@ -1,0 +1,48 @@
+<div class="toolbar no-print">
+  <div class="toolbar-group">
+    <label class="template-select">
+      <app-icon name="layout" [size]="16" />
+      <select [value]="store.config().template" (change)="setTemplate($any($event.target).value)" aria-label="Template">
+        @for (template of templates; track template.id) {
+          <option [value]="template.id" [selected]="template.id === store.config().template">{{ template.nome }}</option>
+        }
+      </select>
+    </label>
+    <span class="pages">{{ pageCount() }} {{ pageCount() === 1 ? 'página' : 'páginas' }}</span>
+  </div>
+
+  <div class="toolbar-group zoom">
+    <button type="button" class="icon-btn" (click)="zoomOut()" title="Diminuir zoom">
+      <app-icon name="zoom-out" [size]="16" />
+    </button>
+    <button type="button" class="zoom-label" (click)="fit()" [class.fit]="zoom() === null" title="Ajustar à largura">
+      {{ zoomLabel() }}
+    </button>
+    <button type="button" class="icon-btn" (click)="zoomIn()" title="Aumentar zoom">
+      <app-icon name="zoom-in" [size]="16" />
+    </button>
+  </div>
+</div>
+
+<div class="viewport" #viewport>
+  @if (!store.hasContent()) {
+    <div class="hint no-print">
+      <app-icon name="sparkles" [size]="18" />
+      <span>Seu currículo aparece aqui em tempo real. Quer ver como fica?</span>
+      <button type="button" class="btn btn-primary btn-sm" (click)="store.loadSample()">Carregar exemplo</button>
+    </div>
+  }
+
+  <div class="stage" [style.width.px]="stageWidth()" [style.height.px]="stageHeight()">
+    <div class="scaler" [style.transform]="'scale(' + scale() + ')'">
+      <div class="page" #page>
+        <app-resume-document [resume]="store.resume()" />
+      </div>
+      @for (top of pageBreaks(); track top; let i = $index) {
+        <div class="page-break no-print" [style.top.px]="top">
+          <span>Página {{ i + 2 }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>

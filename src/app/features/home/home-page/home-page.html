@@ -1,0 +1,152 @@
+<header class="nav">
+  <div class="container nav-inner">
+    <a routerLink="/" class="brand-link"><app-brand /></a>
+    <nav class="nav-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#como-funciona">Como funciona</a>
+    </nav>
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggle()"
+        [title]="theme.theme() === 'dark' ? 'Tema claro' : 'Tema escuro'"
+      >
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+      </button>
+      <a routerLink="/editor" class="btn btn-primary btn-sm">Criar currículo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="pill"><app-icon name="sparkles" [size]="14" /> 100% gratuito · sem cadastro</span>
+        <h1>
+          Seu próximo emprego começa com um
+          <span class="gradient-text">currículo impecável</span>
+        </h1>
+        <p class="lead">
+          Monte um currículo profissional em minutos, com templates elegantes, otimização para cada tipo de vaga e
+          exportação em PDF pronta para enviar.
+        </p>
+        <div class="hero-cta">
+          <a routerLink="/editor" class="btn btn-primary btn-lg">
+            Começar agora <app-icon name="arrow-right" [size]="18" />
+          </a>
+          <button type="button" class="btn btn-secondary btn-lg" (click)="startWithSample()">
+            <app-icon name="wand" [size]="18" /> Ver com exemplo
+          </button>
+        </div>
+        <ul class="hero-trust">
+          <li><app-icon name="check" [size]="16" [strokeWidth]="2.5" /> Compatível com ATS</li>
+          <li><app-icon name="check" [size]="16" [strokeWidth]="2.5" /> Salvamento automático</li>
+          <li><app-icon name="check" [size]="16" [strokeWidth]="2.5" /> Funciona offline</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <app-resume-thumbnail class="paper paper-back" [resume]="showcase.criativo" [width]="300" />
+        <app-resume-thumbnail class="paper paper-front" [resume]="showcase.moderno" [width]="340" />
+        <div class="floating-card score-card">
+          <div class="mini-ring"><span>92</span></div>
+          <div>
+            <strong>Excelente</strong>
+            <small>Força do currículo</small>
+          </div>
+        </div>
+        <div class="floating-card ats-card">
+          <app-icon name="badge-check" [size]="20" />
+          <span>Pronto para ATS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recursos -->
+  <section class="section" id="recursos">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Recursos</span>
+        <h2>Tudo o que você precisa para se destacar</h2>
+        <p>Ferramentas pensadas para que recrutadores (e robôs de triagem) entendam seu valor em segundos.</p>
+      </div>
+      <div class="features">
+        @for (feature of features; track feature.title) {
+          <article class="feature">
+            <span class="feature-icon"><app-icon [name]="feature.icon" [size]="22" /></span>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.text }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Modelos -->
+  <section class="section section-alt" id="modelos">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Modelos</span>
+        <h2>Templates criados para cada perfil</h2>
+        <p>Clique em um modelo para começar com ele. Você pode trocar a qualquer momento, sem perder nada.</p>
+      </div>
+      <div class="templates">
+        @for (template of templates; track template.id) {
+          <button type="button" class="template" (click)="useTemplate(template)">
+            <div class="template-preview">
+              <app-resume-thumbnail [resume]="showcase[template.id]" [width]="200" />
+              <span class="template-hover">Usar este modelo <app-icon name="arrow-right" [size]="16" /></span>
+            </div>
+            <strong>{{ template.nome }}</strong>
+            <small>{{ template.descricao }}</small>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Três passos até o currículo pronto</h2>
+      </div>
+      <ol class="steps">
+        @for (step of steps; track step.title; let i = $index) {
+          <li>
+            <span class="step-number">{{ i + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="container">
+    <div class="cta">
+      <div>
+        <h2>Pronto para dar o próximo passo na carreira?</h2>
+        <p>Leva menos de 10 minutos. E é grátis.</p>
+      </div>
+      <a routerLink="/editor" class="btn btn-light btn-lg">
+        Criar meu currículo <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <app-brand />
+    <p>© {{ year }} GeradorCV ·Seus dados nunca saem do seu navegador.</p>
+  </div>
+</footer>

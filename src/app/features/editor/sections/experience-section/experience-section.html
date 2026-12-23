@@ -1,0 +1,55 @@
+<div class="section-head">
+  <h2>Experiência profissional</h2>
+  <p>Comece pela mais recente. Foque em conquistas e resultados, não apenas em tarefas.</p>
+</div>
+
+<div class="list">
+  @for (exp of items(); track exp.id; let i = $index, first = $first, last = $last) {
+    <app-item-card
+      placeholder="Nova experiência"
+      [title]="exp.cargo"
+      [subtitle]="subtitle(exp)"
+      [index]="i"
+      [first]="first"
+      [last]="last"
+      (moveUp)="store.moveItem('experiencias', exp.id, -1)"
+      (moveDown)="store.moveItem('experiencias', exp.id, 1)"
+      (remove)="store.removeItem('experiencias', exp.id)"
+    >
+      <div class="grid-2">
+        <app-field label="Cargo" placeholder="Ex.: Analista de Dados" [value]="exp.cargo" (valueChange)="update(exp.id, { cargo: $event })" />
+        <app-field label="Empresa" placeholder="Ex.: Empresa XYZ" [value]="exp.empresa" (valueChange)="update(exp.id, { empresa: $event })" />
+        <app-field label="Início" type="month" [value]="exp.inicio" (valueChange)="update(exp.id, { inicio: $event })" />
+        <app-field label="Término" type="month" [disabled]="exp.atual" [value]="exp.fim" (valueChange)="update(exp.id, { fim: $event })" />
+        <app-field label="Local" placeholder="Ex.: São Paulo, SP ou Remoto" [value]="exp.local" (valueChange)="update(exp.id, { local: $event })" />
+        <label class="checkbox align-end">
+          <input type="checkbox" [checked]="exp.atual" (change)="update(exp.id, { atual: $any($event.target).checked })" />
+          <span>Trabalho aqui atualmente</span>
+        </label>
+        <app-field
+          label="Principais atividades e conquistas"
+          type="textarea"
+          placeholder="Escreva uma conquista por linha. Ex.: Aumentei as vendas em 30% em 6 meses."
+          hint="Cada linha vira um tópico no currículo. Use verbos de ação e números."
+          [wide]="true"
+          [rows]="5"
+          [value]="exp.descricao"
+          (valueChange)="update(exp.id, { descricao: $event })"
+        />
+      </div>
+    </app-item-card>
+  } @empty {
+    <app-empty-list
+      icon="briefcase"
+      title="Adicione sua primeira experiência"
+      description="Empregos, estágios, freelas ou trabalhos voluntários."
+      (add)="add()"
+    />
+  }
+</div>
+
+@if (items().length) {
+  <button type="button" class="add-btn" (click)="add()">
+    <app-icon name="plus" [size]="16" /> Adicionar experiência
+  </button>
+}

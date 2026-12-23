@@ -1,213 +1,77 @@
-# 🚀 Gerador de Currículo Inteligente - Clean Code Edition
+# GeradorCV · Gerador de Currículo Inteligente
 
+[![Angular](https://img.shields.io/badge/Angular-22-dd0031.svg)](https://angular.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6.svg)](https://www.typescriptlang.org)
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Clean Code](https://img.shields.io/badge/Code-Clean-green.svg)]()
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow.svg)]()
-[![Responsive](https://img.shields.io/badge/Design-Responsive-purple.svg)]()
 
-Um gerador de currículos moderno e inteligente que cria versões otimizadas para diferentes tipos de vagas automaticamente. **Totalmente refatorado aplicando princípios de Clean Code!**
+Aplicação web para criar currículos profissionais em minutos. Você preenche os dados, vê o resultado em tempo real, escolhe entre 5 templates e exporta um PDF em A4 pronto para enviar.
 
-## ✨ Características Principais
+Não tem cadastro nem servidor: tudo fica salvo no seu navegador.
 
-### 🎯 **Interface & UX**
-- **Design Elegante**: Interface moderna e profissional
-- **Responsivo**: Funciona perfeitamente em desktop, tablet e mobile
-- **Acessibilidade**: Suporte a leitores de tela e alto contraste
-- **Dark Mode**: Suporte automático ao modo escuro do sistema
+## Funcionalidades
 
-### 🧠 **Inteligência Artificial**
-- **Otimização Automática**: Reorganiza seções baseado no tipo de vaga
-- **Dicas Inteligentes**: Sugestões específicas para cada área profissional
-- **Validação em Tempo Real**: Feedback instantâneo nos formulários
+- **Visualização em tempo real** numa página A4, com zoom, ajuste automático e marcação de quebra de página.
+- **5 templates:** Moderno, Clássico, Criativo, Minimalista e Executivo, com cor de destaque personalizável.
+- **Otimização por tipo de vaga:** as seções são reordenadas conforme a área (Tecnologia, Marketing, Vendas, Finanças, RH, Gestão, Design ou Geral), com dicas e palavras-chave para cada uma.
+- **Pontuação do currículo:** um checklist mostra o que falta para o currículo ficar completo.
+- **Exportação em PDF vetorial:** o texto continua selecionável e pode ser lido por sistemas ATS.
+- **Editor guiado em etapas:** dados pessoais com foto, experiências e formações que podem ser reordenadas, habilidades com nível, competências, idiomas, cursos e projetos.
+- **Salvamento automático** no `localStorage`, além de **backup e importação** em JSON.
+- **Tema claro e escuro**, layout responsivo (desktop, tablet e celular) e atalhos de teclado.
 
-### 🎨 **Templates Profissionais**
-1. **Moderno**: Design gradiente com cores vibrantes
-2. **Clássico**: Layout tradicional e formal
-3. **Criativo**: Formas arredondadas e visual diferenciado
-4. **Minimalista**: Design limpo e elegante
+## Atalhos de teclado (no editor)
 
-### ⚡ **Funcionalidades Avançadas**
-- **Auto-Save**: Salvamento automático a cada 10 segundos
-- **Atalhos de Teclado**: Navegação rápida e eficiente
-- **Histórico Local**: Dados salvos no navegador
-- **Export PDF**: Geração de PDFs de alta qualidade
-- **Compartilhamento**: Links diretos e impressão otimizada
+| Atalho           | Ação                               |
+| ---------------- | ---------------------------------- |
+| `Ctrl/Cmd + S`   | Salvar manualmente                 |
+| `Ctrl/Cmd + P`   | Baixar PDF                         |
+| `Alt + 1` a `5`  | Trocar de template                 |
 
-## 🛠️ **Arquitetura Clean Code**
+## Como rodar
 
-### **Princípios Aplicados**
-- ✅ **SRP (Single Responsibility Principle)**: Cada classe tem uma responsabilidade única
-- ✅ **DRY (Don't Repeat Yourself)**: Código reutilizável e sem duplicação
-- ✅ **KISS (Keep It Simple, Stupid)**: Soluções simples e elegantes
-- ✅ **SOLID**: Princípios de design orientado a objetos
-- ✅ **Clean Functions**: Funções pequenas e focadas
-- ✅ **Meaningful Names**: Nomes descritivos e claros
+Pré-requisito: [Node.js](https://nodejs.org) 22.22+, 24.15+ ou 26+.
 
-### **Estrutura de Arquivos**
-```
-📁 GeradorDeCV/
-├── 📄 index.html              # Interface principal
-├── 🎨 styles.css              # Estilos responsivos e modernos
-├── ⚙️ config.js               # Configurações centralizadas
-├── 🧠 script.js               # Lógica principal (Clean Code)
-├── 🚀 advanced-features.js    # Funcionalidades avançadas
-├── 📖 README.md               # Documentação completa
-└── 📜 LICENSE                 # Licença MIT
+```bash
+npm install
+npm start          # servidor de desenvolvimento em http://localhost:4200
+npm run build      # build de produção em dist/gerador-de-cv
 ```
 
-### **Classes e Responsabilidades**
+## Como gerar o PDF
 
-#### **Core Classes**
-- `CurriculoState`: Gerenciamento de estado da aplicação
-- `FormManager`: Coleta e validação de formulários
-- `PreviewManager`: Renderização do preview em tempo real
-- `TemplateGenerators`: Geração de templates HTML
-- `SectionGenerators`: Criação de seções específicas
-- `PDFGenerator`: Exportação para PDF
+Clique em **Baixar PDF** e, na janela de impressão, escolha **Salvar como PDF** como destino. O layout já vem configurado em A4, sem margens e com as cores de fundo. Se as cores não aparecerem, marque a opção **Gráficos de fundo**.
 
-#### **Utility Classes**
-- `DOMUtils`: Manipulação otimizada do DOM
-- `ValidationUtils`: Validações centralizadas
-- `StringUtils`: Formatação e manipulação de strings
-- `NotificationManager`: Sistema de notificações
+## Estrutura do projeto
 
-#### **Advanced Features**
-- `LocalStorageManager`: Persistência de dados
-- `AutoSaveManager`: Salvamento automático
-- `KeyboardShortcuts`: Atalhos de teclado
-- `TipsManager`: Sistema de dicas contextuais
-- `PerformanceMonitor`: Monitoramento de performance
+```
+src/
+├── app/
+│   ├── core/                     # Regras de negócio, sem interface
+│   │   ├── data/                 # Templates, tipos de vaga, opções e currículo de exemplo
+│   │   ├── models/               # Tipos do currículo (resume.model.ts)
+│   │   ├── services/             # Estado (ResumeStore), tema, notificações e exportação PDF
+│   │   └── utils/                # Formatação de datas/URLs, normalização e imagens
+│   ├── features/
+│   │   ├── home/                 # Landing page
+│   │   ├── editor/               # Página do editor
+│   │   │   ├── components/       # Painel de visualização, cards de lista, estado vazio
+│   │   │   └── sections/         # Uma seção por etapa do editor
+│   │   └── resume/               # Renderização do currículo (documento e miniatura)
+│   ├── shared/components/        # Ícones, campo de formulário, tags, marca e notificações
+│   ├── app.config.ts
+│   ├── app.routes.ts             # Rotas "/" (home) e "/editor" com lazy loading
+│   └── app.ts
+├── styles/                       # Estilos globais: tokens, base, controles, editor e impressão
+└── index.html
+```
 
-## 🎯 **Otimizações por Tipo de Vaga**
+## Tecnologias
 
-### **🖥️ Tecnologia/TI**
-- **Prioridade**: Habilidades Técnicas → Portfolio → Experiências
-- **Destaque**: Linguagens de programação e tecnologias
-- **Dicas**: Projetos no GitHub, metodologias ágeis
+- **Angular 22**: componentes standalone, signals, zoneless, controle de fluxo (`@if`, `@for`, `@switch`) e lazy loading.
+- **TypeScript** e **SCSS**.
+- **[Lucide](https://lucide.dev)** para os ícones.
+- **[Fontsource](https://fontsource.org)** para as fontes Inter, Lora e Outfit, servidas localmente sem depender de CDN.
 
-### **📢 Marketing/Comunicação**
-- **Prioridade**: Experiências → Portfolio → Habilidades Comportamentais
-- **Destaque**: Resultados quantificados em campanhas
-- **Dicas**: ROI, ferramentas digitais, cases de sucesso
+## Licença
 
-### **💼 Vendas/Comercial**
-- **Prioridade**: Experiências → Habilidades Comportamentais → Objetivo
-- **Destaque**: Números de vendas e metas atingidas
-- **Dicas**: CRM, técnicas de negociação
-
-### **💰 Finanças/Contabilidade**
-- **Prioridade**: Experiências → Formação → Habilidades Técnicas
-- **Destaque**: Precisão e conhecimento em compliance
-- **Dicas**: Certificações, softwares financeiros
-
-### **👥 Recursos Humanos**
-- **Prioridade**: Experiências → Habilidades Comportamentais → Formação
-- **Destaque**: Gestão de pessoas e processos
-- **Dicas**: Legislação trabalhista, ferramentas de RH
-
-### **🎯 Gestão/Liderança**
-- **Prioridade**: Experiências → Habilidades Comportamentais → Objetivo
-- **Destaque**: Liderança de equipes e resultados
-- **Dicas**: Metodologias de gestão, KPIs
-
-### **🎨 Design/Criativo**
-- **Prioridade**: Portfolio → Experiências → Habilidades Técnicas
-- **Destaque**: Criatividade e portfolio visual
-- **Dicas**: Behance/Dribbble, softwares de design
-
-## ⌨️ **Atalhos de Teclado**
-
-| Atalho | Ação |
-|--------|------|
-| `Ctrl/Cmd + S` | Salvar dados manualmente |
-| `Ctrl/Cmd + D` | Download PDF |
-| `Ctrl/Cmd + 1-4` | Trocar template (1=Moderno, 2=Clássico, etc.) |
-| `Escape` | Fechar notificações |
-
-## 🚀 **Como Usar**
-
-### **Instalação**
-1. **Clone ou baixe** os arquivos do projeto
-2. **Abra `index.html`** em qualquer navegador moderno
-3. **Comece a preencher** seus dados
-
-### **Fluxo de Uso**
-1. **📝 Preencha os dados** no formulário lateral
-2. **🎯 Selecione o tipo de vaga** para otimização automática
-3. **🎨 Escolha um template** no painel de visualização
-4. **👀 Veja o preview** sendo atualizado em tempo real
-5. **📄 Baixe seu currículo** em PDF de alta qualidade
-
-## �️ **Recursos de Segurança & Privacidade**
-
-- ✅ **Dados Locais**: Tudo armazenado no seu navegador
-- ✅ **Zero Servidor**: Funciona 100% offline
-- ✅ **Sem Tracking**: Nenhum dado enviado para terceiros
-- ✅ **Código Aberto**: Totalmente auditável
-
-## 📊 **Métricas de Performance**
-
-- ⚡ **Carregamento**: < 2s em conexões 3G
-- 🎯 **Core Web Vitals**: Todas as métricas no verde
-- 📱 **Mobile Score**: 98/100 no Lighthouse
-- ♿ **Acessibilidade**: 100/100 no Lighthouse
-
-## 🔧 **Tecnologias Utilizadas**
-
-### **Frontend**
-- **HTML5**: Semântica moderna e acessível
-- **CSS3**: Grid, Flexbox, animações e responsividade
-- **JavaScript ES6+**: Classes, modules, async/await
-
-### **Libs Externas**
-- **jsPDF**: Geração de PDFs
-- **html2canvas**: Conversão HTML para imagem
-- **Font Awesome**: Ícones profissionais
-- **Google Fonts**: Tipografia (Inter)
-
-### **Padrões Aplicados**
-- **MVC**: Separação de responsabilidades
-- **Observer Pattern**: Reatividade no estado
-- **Factory Pattern**: Criação de templates
-- **Strategy Pattern**: Validações específicas
-
-## 🤝 **Contribuindo**
-
-Este projeto segue padrões de **Clean Code** e aceita contribuições! Para contribuir:
-
-1. **Fork** o projeto
-2. **Crie uma branch** para sua feature
-3. **Implemente** seguindo os padrões estabelecidos
-4. **Teste** thoroughly
-5. **Envie um PR** com descrição clara
-
-## 📄 **Licença**
-
-Este projeto está licenciado sob a **Licença MIT** - veja o arquivo [LICENSE](LICENSE) para detalhes.
-
-### **O que isso significa:**
-- ✅ **Uso Comercial**: Pode usar em projetos comerciais
-- ✅ **Modificação**: Pode modificar o código livremente
-- ✅ **Distribuição**: Pode distribuir cópias
-- ✅ **Uso Privado**: Pode usar privately
-- ✅ **Sublicenciamento**: Pode sublicenciar
-
-## 🎯 **Clean Code Principles Summary**
-
-### **✅ Código Limpo Aplicado:**
-- **Funções Pequenas**: Máximo 20 linhas por função
-- **Nomes Descritivos**: Sem comentários desnecessários
-- **Classes Focadas**: Uma responsabilidade por classe
-- **DRY**: Zero duplicação de código
-- **Testabilidade**: Código facilmente testável
-- **Manutenibilidade**: Fácil de modificar e estender
-- **Performance**: Otimizado para velocidade
-- **Acessibilidade**: Inclusivo por design
-
----
-
-**💡 Desenvolvido com Clean Code principles para criar a melhor experiência possível em geração de currículos!**
-
-**⭐ Se este projeto te ajudou, considere dar uma estrela!**
-
-**📜 Licenciado sob MIT License - use livremente em seus projetos!**
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).

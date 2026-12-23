@@ -1,0 +1,78 @@
+<div class="section-head">
+  <h2>Habilidades</h2>
+  <p>Ferramentas e conhecimentos técnicos, além das competências comportamentais que te destacam.</p>
+</div>
+
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="wrench" [size]="16" /> Habilidades técnicas</h3>
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="store.config().mostrarNiveis"
+        (change)="store.patchConfig({ mostrarNiveis: $any($event.target).checked })"
+      />
+      <span class="switch-track"></span>
+      <span>Exibir nível</span>
+    </label>
+  </div>
+
+  <div class="add-skill">
+    <input
+      #skillInput
+      [value]="draft()"
+      (input)="draft.set(skillInput.value)"
+      (keydown)="onKeydown($event)"
+      placeholder="Ex.: Excel, Python, Figma (separe por vírgula)"
+    />
+    <button type="button" class="btn btn-primary" (click)="addSkill()" [disabled]="!draft().trim()">
+      <app-icon name="plus" [size]="16" /> Adicionar
+    </button>
+  </div>
+
+  @if (skills().length) {
+    <ul class="skill-list">
+      @for (skill of skills(); track skill.id) {
+        <li>
+          <input
+            class="skill-name"
+            [value]="skill.nome"
+            (input)="rename(skill.id, $any($event.target).value)"
+            aria-label="Nome da habilidade"
+          />
+          <div class="level" role="radiogroup" [attr.aria-label]="'Nível de ' + skill.nome">
+            @for (level of levels; track $index) {
+              <button
+                type="button"
+                class="level-dot"
+                [class.active]="$index < skill.nivel"
+                [title]="level"
+                [attr.aria-checked]="$index + 1 === skill.nivel"
+                role="radio"
+                (click)="setLevel(skill.id, $index + 1)"
+              ></button>
+            }
+            <span class="level-label">{{ levels[skill.nivel - 1] }}</span>
+          </div>
+          <button type="button" class="icon-btn danger" (click)="store.removeItem('habilidades', skill.id)" title="Remover">
+            <app-icon name="trash" [size]="15" />
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="muted-note">Nenhuma habilidade adicionada ainda.</p>
+  }
+</div>
+
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="sparkles" [size]="16" /> Competências comportamentais</h3>
+  </div>
+  <app-tag-input
+    placeholder="Ex.: Liderança, Comunicação…"
+    [tags]="competencias()"
+    [suggestions]="softSuggestions"
+    (tagsChange)="store.setCompetencias($event)"
+  />
+</div>

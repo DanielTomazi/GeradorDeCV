@@ -1,0 +1,29 @@
+.row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr 170px auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .course-row {
+    grid-template-columns: 1.4fr 1fr 72px auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .row-list .course-row {
+    grid-template-columns: 1fr 72px auto;
+
+    input:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

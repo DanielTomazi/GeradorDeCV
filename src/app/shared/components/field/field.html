@@ -1,0 +1,38 @@
+<label class="label" [for]="id">
+  <span>{{ label() }}</span>
+  @if (maxLength(); as max) {
+    <span class="counter" [class.over]="count() > max">{{ count() }}/{{ max }}</span>
+  }
+</label>
+
+<div class="control" [class.has-icon]="icon()" [class.invalid]="error()">
+  @if (icon(); as iconName) {
+    <app-icon class="control-icon" [name]="iconName" [size]="16" />
+  }
+
+  @if (type() === 'textarea') {
+    <textarea
+      [id]="id"
+      [rows]="rows()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      (input)="onInput($event)"
+    ></textarea>
+  } @else {
+    <input
+      [id]="id"
+      [type]="type()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      (input)="onInput($event)"
+    />
+  }
+</div>
+
+@if (error()) {
+  <p class="message error">{{ error() }}</p>
+} @else if (hint()) {
+  <p class="message">{{ hint() }}</p>
+}

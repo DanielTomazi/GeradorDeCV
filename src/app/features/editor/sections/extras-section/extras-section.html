@@ -1,0 +1,124 @@
+<div class="section-head">
+  <h2>Idiomas, cursos e projetos</h2>
+  <p>Informações complementares que reforçam seu perfil. Seções vazias não aparecem no currículo.</p>
+</div>
+
+<!-- Idiomas -->
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="languages" [size]="16" /> Idiomas</h3>
+  </div>
+
+  @if (idiomas().length) {
+    <ul class="row-list">
+      @for (lang of idiomas(); track lang.id) {
+        <li>
+          <input
+            [value]="lang.nome"
+            (input)="updateLanguage(lang.id, { nome: $any($event.target).value })"
+            placeholder="Idioma"
+            aria-label="Idioma"
+          />
+          <select
+            [value]="lang.nivel"
+            (change)="updateLanguage(lang.id, { nivel: $any($event.target).value })"
+            aria-label="Nível"
+          >
+            @for (level of languageLevels | keyvalue: byValue; track level.key) {
+              <option [value]="level.key" [selected]="level.key === lang.nivel">{{ level.value.label }}</option>
+            }
+          </select>
+          <button type="button" class="icon-btn danger" (click)="store.removeItem('idiomas', lang.id)" title="Remover">
+            <app-icon name="trash" [size]="15" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <button type="button" class="add-btn" (click)="store.addItem('idiomas')">
+    <app-icon name="plus" [size]="16" /> Adicionar idioma
+  </button>
+</div>
+
+<!-- Cursos e certificações -->
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="award" [size]="16" /> Cursos e certificações</h3>
+  </div>
+
+  @if (cursos().length) {
+    <ul class="row-list">
+      @for (course of cursos(); track course.id) {
+        <li class="course-row">
+          <input
+            [value]="course.nome"
+            (input)="updateCourse(course.id, { nome: $any($event.target).value })"
+            placeholder="Nome do curso ou certificação"
+            aria-label="Nome do curso"
+          />
+          <input
+            [value]="course.instituicao"
+            (input)="updateCourse(course.id, { instituicao: $any($event.target).value })"
+            placeholder="Instituição"
+            aria-label="Instituição"
+          />
+          <input
+            class="year"
+            [value]="course.ano"
+            (input)="updateCourse(course.id, { ano: $any($event.target).value })"
+            placeholder="Ano"
+            inputmode="numeric"
+            maxlength="4"
+            aria-label="Ano"
+          />
+          <button type="button" class="icon-btn danger" (click)="store.removeItem('cursos', course.id)" title="Remover">
+            <app-icon name="trash" [size]="15" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <button type="button" class="add-btn" (click)="store.addItem('cursos')">
+    <app-icon name="plus" [size]="16" /> Adicionar curso
+  </button>
+</div>
+
+<!-- Projetos -->
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="folder" [size]="16" /> Projetos</h3>
+  </div>
+
+  <div class="list">
+    @for (project of projetos(); track project.id; let i = $index, first = $first, last = $last) {
+      <app-item-card
+        placeholder="Novo projeto"
+        [title]="project.nome"
+        [subtitle]="project.link"
+        [index]="i"
+        [first]="first"
+        [last]="last"
+        (moveUp)="store.moveItem('projetos', project.id, -1)"
+        (moveDown)="store.moveItem('projetos', project.id, 1)"
+        (remove)="store.removeItem('projetos', project.id)"
+      >
+        <div class="grid-2">
+          <app-field label="Nome do projeto" [value]="project.nome" (valueChange)="updateProject(project.id, { nome: $event })" />
+          <app-field label="Link" icon="link" placeholder="github.com/voce/projeto" [value]="project.link" (valueChange)="updateProject(project.id, { link: $event })" />
+          <app-field
+            label="Descrição"
+            type="textarea"
+            placeholder="O que é, quais tecnologias usou e qual foi o resultado."
+            [rows]="3"
+            [wide]="true"
+            [value]="project.descricao"
+            (valueChange)="updateProject(project.id, { descricao: $event })"
+          />
+        </div>
+      </app-item-card>
+    }
+  </div>
+  <button type="button" class="add-btn" (click)="store.addItem('projetos')">
+    <app-icon name="plus" [size]="16" /> Adicionar projeto
+  </button>
+</div>

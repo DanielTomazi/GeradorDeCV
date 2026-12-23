@@ -1,0 +1,117 @@
+<div class="section-head">
+  <h2>Design e otimização</h2>
+  <p>Escolha a vaga que você busca para reorganizar as seções automaticamente, e personalize o visual.</p>
+</div>
+
+<!-- Tipo de vaga -->
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="target" [size]="16" /> Tipo de vaga</h3>
+  </div>
+  <div class="jobs">
+    @for (profile of profiles; track profile.id) {
+      <button
+        type="button"
+        class="job"
+        [class.active]="config().tipoVaga === profile.id"
+        (click)="setJobType(profile.id)"
+      >
+        <app-icon [name]="jobIcons[profile.id]" [size]="18" />
+        <span>{{ profile.nome }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="tips">
+    <div class="tips-head">
+      <app-icon name="lightbulb" [size]="18" />
+      <strong>Dicas para {{ store.jobProfile().nome }}</strong>
+    </div>
+    <ul>
+      @for (tip of store.jobProfile().dicas; track tip) {
+        <li>{{ tip }}</li>
+      }
+    </ul>
+    <div class="keywords">
+      <span>Palavras-chave valorizadas:</span>
+      @for (word of store.jobProfile().palavrasChave; track word) {
+        <em>{{ word }}</em>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Template -->
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="layout" [size]="16" /> Template</h3>
+    <small class="muted-note">{{ currentTemplate().descricao }}</small>
+  </div>
+  <div class="templates">
+    @for (template of templates; track template.id) {
+      <button
+        type="button"
+        class="template"
+        [class.active]="config().template === template.id"
+        (click)="setTemplate(template.id)"
+        [attr.aria-pressed]="config().template === template.id"
+      >
+        <app-resume-thumbnail [resume]="previews()[template.id]" [width]="150" />
+        <span class="template-name">
+          @if (config().template === template.id) {
+            <app-icon name="circle-check" [size]="15" />
+          }
+          {{ template.nome }}
+        </span>
+      </button>
+    }
+  </div>
+</div>
+
+<!-- Cor e opções -->
+<div class="block">
+  <div class="block-head">
+    <h3><app-icon name="palette" [size]="16" /> Cor de destaque</h3>
+  </div>
+  <div class="colors">
+    @for (color of colors; track color) {
+      <button
+        type="button"
+        class="swatch"
+        [style.background]="color"
+        [class.active]="config().corDestaque === color"
+        (click)="setColor(color)"
+        [attr.aria-label]="'Cor ' + color"
+      >
+        @if (config().corDestaque === color) {
+          <app-icon name="check" [size]="14" [strokeWidth]="3" />
+        }
+      </button>
+    }
+    <label class="swatch custom" title="Cor personalizada">
+      <input type="color" [value]="config().corDestaque" (input)="setColor($any($event.target).value)" />
+      <app-icon name="plus" [size]="14" [strokeWidth]="3" />
+    </label>
+  </div>
+
+  <div class="options">
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="config().mostrarFoto"
+        (change)="store.patchConfig({ mostrarFoto: $any($event.target).checked })"
+      />
+      <span class="switch-track"></span>
+      <span>Exibir foto ou iniciais (templates compatíveis)</span>
+    </label>
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="config().mostrarNiveis"
+        (change)="store.patchConfig({ mostrarNiveis: $any($event.target).checked })"
+      />
+      <span class="switch-track"></span>
+      <span>Exibir nível das habilidades técnicas</span>
+    </label>
+  </div>
+</div>

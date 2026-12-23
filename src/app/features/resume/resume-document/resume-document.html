@@ -1,0 +1,268 @@
+<article class="cv" [class]="'tpl-' + config().template" [style.--accent]="config().corDestaque">
+  @switch (config().template) {
+    <!-- ============ MODERNO: barra lateral colorida ============ -->
+    @case ('moderno') {
+      <div class="split">
+        <aside class="side">
+          @if (showPhoto()) {
+            <ng-container *ngTemplateOutlet="avatar" />
+          }
+          <div class="side-block">
+            <h3 class="side-title">Contato</h3>
+            <ng-container *ngTemplateOutlet="contactList" />
+          </div>
+          @for (key of asideSections(); track key) {
+            <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+          }
+        </aside>
+        <main class="main">
+          <header class="head">
+            <ng-container *ngTemplateOutlet="identity" />
+          </header>
+          @for (key of mainSections(); track key) {
+            <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+          }
+        </main>
+      </div>
+    }
+
+    <!-- ============ CRIATIVO: faixa superior marcante ============ -->
+    @case ('criativo') {
+      <header class="banner">
+        @if (showPhoto()) {
+          <ng-container *ngTemplateOutlet="avatar" />
+        }
+        <div class="banner-text">
+          <ng-container *ngTemplateOutlet="identity" />
+          <ng-container *ngTemplateOutlet="contactList" />
+        </div>
+      </header>
+      <div class="columns">
+        <main class="main">
+          @for (key of mainSections(); track key) {
+            <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+          }
+        </main>
+        <aside class="side">
+          @for (key of asideSections(); track key) {
+            <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+          }
+        </aside>
+      </div>
+    }
+
+    <!-- ============ EXECUTIVO: sóbrio, coluna lateral à direita ============ -->
+    @case ('executivo') {
+      <header class="head">
+        @if (showPhoto()) {
+          <ng-container *ngTemplateOutlet="avatar" />
+        }
+        <div class="head-text">
+          <ng-container *ngTemplateOutlet="identity" />
+        </div>
+        <ng-container *ngTemplateOutlet="contactList" />
+      </header>
+      <div class="columns">
+        <main class="main">
+          @for (key of mainSections(); track key) {
+            <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+          }
+        </main>
+        <aside class="side">
+          @for (key of asideSections(); track key) {
+            <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+          }
+        </aside>
+      </div>
+    }
+
+    <!-- ============ CLÁSSICO e MINIMALISTA: coluna única ============ -->
+    @default {
+      <header class="head">
+        <ng-container *ngTemplateOutlet="identity" />
+        <ng-container *ngTemplateOutlet="contactList" />
+      </header>
+      <main class="main">
+        @for (key of allSections(); track key) {
+          <ng-container *ngTemplateOutlet="section; context: { $implicit: key }" />
+        }
+      </main>
+    }
+  }
+</article>
+
+<!-- ================= Blocos reutilizados pelos templates ================= -->
+
+<ng-template #identity>
+  <h1 class="name">{{ p().nome || 'Seu Nome' }}</h1>
+  @if (p().cargo) {
+    <p class="role">{{ p().cargo }}</p>
+  }
+</ng-template>
+
+<ng-template #avatar>
+  <div class="avatar">
+    @if (p().foto) {
+      <img [src]="p().foto" alt="Foto de {{ p().nome }}" />
+    } @else {
+      <span>{{ initials() }}</span>
+    }
+  </div>
+</ng-template>
+
+<ng-template #contactList>
+  @if (contacts().length) {
+    <ul class="contacts">
+      @for (contact of contacts(); track contact.label) {
+        <li>
+          <app-icon [name]="contact.icon" [size]="12" [strokeWidth]="2.2" />
+          @if (contact.href) {
+            <a [href]="contact.href" target="_blank" rel="noopener">{{ contact.label }}</a>
+          } @else {
+            <span>{{ contact.label }}</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</ng-template>
+
+<ng-template #section let-key>
+  <section [class]="'section section-' + key">
+    <h2 class="section-title"><span>{{ sectionTitle(key) }}</span></h2>
+    <div class="section-body">
+      @switch (key) {
+        @case ('resumo') {
+          <p class="summary">{{ p().resumo }}</p>
+        }
+
+        @case ('experiencias') {
+          @for (exp of resume().experiencias; track exp.id) {
+            <div class="item">
+              <div class="item-head">
+                <div>
+                  <h3 class="item-title">{{ exp.cargo || 'Cargo' }}</h3>
+                  <p class="item-sub">
+                    {{ exp.empresa }}
+                    @if (exp.empresa && exp.local) {
+                      <span class="dot">•</span>
+                    }
+                    {{ exp.local }}
+                  </p>
+                </div>
+                <span class="item-date">{{ period(exp.inicio, exp.fim, exp.atual) }}</span>
+              </div>
+              @if (bullets(exp.descricao); as lines) {
+                @if (lines.length > 1) {
+                  <ul class="bullets">
+                    @for (line of lines; track $index) {
+                      <li>{{ line }}</li>
+                    }
+                  </ul>
+                } @else if (lines.length === 1) {
+                  <p class="item-text">{{ lines[0] }}</p>
+                }
+              }
+            </div>
+          }
+        }
+
+        @case ('formacoes') {
+          @for (edu of resume().formacoes; track edu.id) {
+            <div class="item">
+              <div class="item-head">
+                <div>
+                  <h3 class="item-title">{{ edu.curso || 'Curso' }}</h3>
+                  <p class="item-sub">
+                    {{ edu.instituicao }}
+                    @if (edu.status !== 'concluido') {
+                      <span class="badge">{{ educationStatus[edu.status] }}</span>
+                    }
+                  </p>
+                </div>
+                <span class="item-date">{{ period(edu.inicio, edu.fim) }}</span>
+              </div>
+            </div>
+          }
+        }
+
+        @case ('habilidades') {
+          <ul class="skills" [class.with-levels]="config().mostrarNiveis">
+            @for (skill of resume().habilidades; track skill.id) {
+              @if (skill.nome.trim()) {
+                <li>
+                  <span class="skill-name">{{ skill.nome }}</span>
+                  @if (config().mostrarNiveis) {
+                    <span class="meter" [attr.aria-label]="'Nível ' + skill.nivel + ' de 5'">
+                      <span class="meter-fill" [style.width.%]="skill.nivel * 20"></span>
+                    </span>
+                  }
+                </li>
+              }
+            }
+          </ul>
+        }
+
+        @case ('competencias') {
+          <ul class="chips">
+            @for (item of resume().competencias; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+
+        @case ('idiomas') {
+          <ul class="languages">
+            @for (lang of resume().idiomas; track lang.id) {
+              @if (lang.nome.trim()) {
+                <li>
+                  <span class="lang-name">{{ lang.nome }}</span>
+                  <span class="lang-level">{{ languageLevels[lang.nivel].label }}</span>
+                </li>
+              }
+            }
+          </ul>
+        }
+
+        @case ('cursos') {
+          <ul class="courses">
+            @for (course of resume().cursos; track course.id) {
+              @if (course.nome.trim()) {
+                <li>
+                  <strong>{{ course.nome }}</strong>
+                  <span>
+                    {{ course.instituicao }}
+                    @if (course.instituicao && course.ano) {
+                      ·
+                    }
+                    {{ course.ano }}
+                  </span>
+                </li>
+              }
+            }
+          </ul>
+        }
+
+        @case ('projetos') {
+          @for (project of resume().projetos; track project.id) {
+            @if (project.nome.trim()) {
+              <div class="item">
+                <div class="item-head">
+                  <h3 class="item-title">{{ project.nome }}</h3>
+                  @if (project.link) {
+                    <a class="item-link" [href]="href(project.link)" target="_blank" rel="noopener">
+                      {{ prettyUrl(project.link) }}
+                    </a>
+                  }
+                </div>
+                @if (project.descricao) {
+                  <p class="item-text">{{ project.descricao }}</p>
+                }
+              </div>
+            }
+          }
+        }
+      }
+    </div>
+  </section>
+</ng-template>

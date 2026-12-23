@@ -1,0 +1,83 @@
+.add-skill {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+
+  input {
+    flex: 1;
+  }
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 6px 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    animation: fade-in 0.2s ease;
+  }
+}
+
+.skill-name {
+  flex: 1;
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 600;
+
+  &:hover {
+    border-color: var(--border);
+  }
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.level-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: transform 0.15s, background 0.15s;
+
+  &:hover {
+    transform: scale(1.2);
+  }
+
+  &.active {
+    background: var(--primary);
+  }
+}
+
+.level-label {
+  width: 92px;
+  margin-left: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 520px) {
+  .level-label {
+    display: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

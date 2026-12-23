@@ -1,0 +1,98 @@
+<div class="section-head">
+  <h2>Dados pessoais</h2>
+  <p>Comece pelo básico: como os recrutadores vão te encontrar e quem você é profissionalmente.</p>
+</div>
+
+<div class="photo-row">
+  <div class="photo">
+    @if (p().foto) {
+      <img [src]="p().foto" alt="Sua foto" />
+    } @else {
+      <span>{{ initials() }}</span>
+    }
+  </div>
+  <div class="photo-info">
+    <strong>Foto de perfil</strong>
+    <small>Opcional. Aparece nos templates Moderno, Criativo e Executivo.</small>
+    <div class="photo-actions">
+      <label class="btn btn-secondary btn-sm">
+        <app-icon name="camera" [size]="15" />
+        {{ p().foto ? 'Trocar foto' : 'Enviar foto' }}
+        <input type="file" accept="image/*" hidden (change)="onPhotoSelected($event)" />
+      </label>
+      @if (p().foto) {
+        <button type="button" class="btn btn-ghost btn-sm" (click)="set('foto', '')">
+          <app-icon name="trash" [size]="15" /> Remover
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <app-field
+    label="Nome completo"
+    icon="user"
+    placeholder="Ex.: Mariana Costa"
+    [value]="p().nome"
+    (valueChange)="set('nome', $event)"
+  />
+  <app-field
+    label="Cargo / título profissional"
+    icon="briefcase"
+    placeholder="Ex.: Analista de Marketing"
+    [value]="p().cargo"
+    (valueChange)="set('cargo', $event)"
+  />
+  <app-field
+    label="E-mail"
+    type="email"
+    icon="mail"
+    placeholder="voce@email.com"
+    [value]="p().email"
+    [error]="emailError()"
+    (valueChange)="set('email', $event)"
+  />
+  <app-field
+    label="Telefone"
+    type="tel"
+    icon="phone"
+    placeholder="(11) 99999-9999"
+    [value]="p().telefone"
+    [error]="phoneError()"
+    (valueChange)="set('telefone', $event)"
+  />
+  <app-field
+    label="Cidade / Estado"
+    icon="map-pin"
+    placeholder="São Paulo, SP"
+    [value]="p().localizacao"
+    (valueChange)="set('localizacao', $event)"
+  />
+  <app-field
+    label="LinkedIn"
+    icon="link"
+    placeholder="linkedin.com/in/seu-perfil"
+    [value]="p().linkedin"
+    (valueChange)="set('linkedin', $event)"
+  />
+  <app-field
+    label="Site / portfólio"
+    icon="globe"
+    placeholder="seusite.com"
+    [wide]="true"
+    [value]="p().site"
+    (valueChange)="set('site', $event)"
+  />
+  <app-field
+    label="Resumo profissional"
+    type="textarea"
+    placeholder="Em 3 a 4 linhas, conte quem você é, sua experiência e o que te diferencia."
+    hint="Dica: mencione anos de experiência, especialidades e um resultado marcante."
+    [rows]="5"
+    [maxLength]="600"
+    [wide]="true"
+    [value]="p().resumo"
+    (valueChange)="set('resumo', $event)"
+  />
+</div>
